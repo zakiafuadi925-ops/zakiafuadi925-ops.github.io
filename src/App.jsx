@@ -199,7 +199,7 @@ export default function App() {
     },
   ]);
   const [commandInput, setCommandInput] = useState("");
-  const terminalEndRef = useRef(null);
+  const terminalOutputRef = useRef(null);
 
   useEffect(() => {
     localStorage.setItem("zack_theme", theme);
@@ -210,7 +210,13 @@ export default function App() {
   }, [lang]);
 
   useEffect(() => {
-    terminalEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    const terminalOutput = terminalOutputRef.current;
+    if (!terminalOutput) return;
+
+    terminalOutput.scrollTo({
+      top: terminalOutput.scrollHeight,
+      behavior: "smooth",
+    });
   }, [terminalHistory]);
 
   const toggleTheme = () => {
@@ -536,9 +542,9 @@ export default function App() {
         </div>
       </nav>
 
-      <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 pt-8 pb-20">
+      <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 pt-4 pb-20">
         {/* HERO SECTION */}
-        <section id="about" className="space-y-10 pt-6">
+        <section id="about" className="space-y-10 pt-2">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-6">
             <div
@@ -696,6 +702,7 @@ export default function App() {
               </div>
 
               <div
+                ref={terminalOutputRef}
                 className={`p-4 font-mono text-xs h-72 overflow-y-auto space-y-2.5 transition-colors ${
                   isCyber ? "text-[#f0f0f5]" : "text-slate-300"
                 }`}
@@ -746,7 +753,6 @@ export default function App() {
                     )}
                   </div>
                 ))}
-                <div ref={terminalEndRef} />
               </div>
 
               <div
